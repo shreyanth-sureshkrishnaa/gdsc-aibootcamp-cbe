@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkillPath — Your personalized career upskilling and job discovery platform. Get curated course recommendations, job listings, and career roadmaps for AI Engineering, Cybersecurity, and more." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <meta name="keywords" content="upskilling, job search, career roadmap, AI engineering, cybersecurity, courses, Udemy, Coursera, LinkedIn jobs, Naukri" />
+  <title>SkillPath — Elevate Your Career</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="loading">
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L26 8V20L14 26L2 20V8L14 2Z" stroke="url(#logoGrad)" stroke-width="2" fill="url(#logoFill)" />
+            <path d="M14 8L20 11.5V18.5L14 22L8 18.5V11.5L14 8Z" fill="url(#logoInner)" />
+            <defs>
+              <linearGradient id="logoGrad" x1="2" y1="2" x2="26" y2="26">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+              <linearGradient id="logoFill" x1="2" y1="2" x2="26" y2="26">
+                <stop offset="0%" stop-color="#1e40af" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#6d28d9" stop-opacity="0.3"/>
+              </linearGradient>
+              <linearGradient id="logoInner" x1="8" y1="8" x2="20" y2="22">
+                <stop offset="0%" stop-color="#93c5fd"/>
+                <stop offset="100%" stop-color="#c4b5fd"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">SkillPath</span>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#explore" class="nav-link" data-section="explore">Explore</a></li>
+        <li><a href="#courses" class="nav-link" data-section="courses">Courses</a></li>
+        <li><a href="#jobs" class="nav-link" data-section="jobs">Jobs</a></li>
+        <li><a href="#roadmaps" class="nav-link" data-section="roadmaps">Roadmaps</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <button class="btn-ghost" id="navSignIn">Sign In</button>
+        <button class="btn-primary" id="navGetStarted">Get Started</button>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Powered by AI Recommendations</span>
+      </div>
+      <h1 class="hero-title">
+        Your <span class="gradient-text">Career Journey</span><br />Starts Here
+      </h1>
+      <p class="hero-subtitle">
+        Personalized course recommendations, curated job listings, and expert-designed career roadmaps — all in one beautiful platform.
+      </p>
+
+      <div class="hero-search" id="heroSearch">
+        <div class="search-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </div>
+        <input type="text" class="search-input" id="skillInput" placeholder="Search skills, roles, or technologies..." />
+        <button class="search-btn" id="searchBtn">Explore</button>
+      </div>
+
+      <div class="hero-tags">
+        <span class="tag" data-tag="AI Engineering" onclick="quickSearch('AI Engineering')">AI Engineering</span>
+        <span class="tag" data-tag="Cybersecurity" onclick="quickSearch('Cybersecurity')">Cybersecurity</span>
+        <span class="tag" data-tag="Software Engineering" onclick="quickSearch('Software Engineering')">Software Engineering</span>
+        <span class="tag" data-tag="Data Science" onclick="quickSearch('Data Science')">Data Science</span>
+        <span class="tag" data-tag="Cloud Computing" onclick="quickSearch('Cloud Computing')">Cloud Computing</span>
+        <span class="tag" data-tag="DevOps" onclick="quickSearch('DevOps')">DevOps</span>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" data-target="50000">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Learners</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="1200">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Courses</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="300">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Job Partners</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- Explore / Picker Section -->
+  <section class="explore" id="explore">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Choose Your Path</div>
+        <h2 class="section-title">What Are You Looking For?</h2>
+        <p class="section-subtitle">Personalize your experience by selecting your goal</p>
+      </div>
+
+      <div class="explore-grid">
+        <div class="explore-card" id="card-courses" onclick="activateSection('courses')" tabindex="0">
+          <div class="explore-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3>Course Recommendations</h3>
+          <p>Curated courses from Udemy, Coursera, edX, and more — matched to your skill gaps</p>
+          <div class="explore-arrow">→</div>
+        </div>
+
+        <div class="explore-card" id="card-jobs" onclick="activateSection('jobs')" tabindex="0">
+          <div class="explore-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <h3>Job Discovery</h3>
+          <p>Top listings from LinkedIn, Naukri, Indeed, and more — filtered for your profile</p>
+          <div class="explore-arrow">→</div>
+        </div>
+
+        <div class="explore-card" id="card-roadmaps" onclick="activateSection('roadmaps')" tabindex="0">
+          <div class="explore-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 12l5-8 4 6 3-4 5 9"/><circle cx="3" cy="12" r="2"/><circle cx="21" cy="12" r="2"/>
+            </svg>
+          </div>
+          <h3>Career Roadmaps</h3>
+          <p>Step-by-step frameworks for AI Engineering, Cybersecurity, Software Engineering & more</p>
+          <div class="explore-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section class="courses-section section-panel" id="courses">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Learn & Grow</div>
+        <h2 class="section-title">Recommended Courses</h2>
+        <p class="section-subtitle">Handpicked from the world's best learning platforms</p>
+      </div>
+
+      <div class="filter-bar" id="courseFilters">
+        <button class="filter-btn active" data-filter="all" onclick="filterCourses('all')">All</button>
+        <button class="filter-btn" data-filter="ai" onclick="filterCourses('ai')">AI & ML</button>
+        <button class="filter-btn" data-filter="cyber" onclick="filterCourses('cyber')">Cybersecurity</button>
+        <button class="filter-btn" data-filter="dev" onclick="filterCourses('dev')">Software Dev</button>
+        <button class="filter-btn" data-filter="data" onclick="filterCourses('data')">Data Science</button>
+        <button class="filter-btn" data-filter="cloud" onclick="filterCourses('cloud')">Cloud & DevOps</button>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid">
+        <!-- Courses injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Jobs Section -->
+  <section class="jobs-section section-panel" id="jobs">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Opportunities Await</div>
+        <h2 class="section-title">Featured Job Listings</h2>
+        <p class="section-subtitle">Aggregated from top job platforms across the globe</p>
+      </div>
+
+      <div class="jobs-controls">
+        <div class="jobs-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="text" id="jobSearchInput" placeholder="Search jobs, companies, locations..." oninput="filterJobs()" />
+        </div>
+        <div class="jobs-filters">
+          <select id="jobTypeFilter" onchange="filterJobs()" class="filter-select">
+            <option value="">All Types</option>
+            <option value="full-time">Full-time</option>
+            <option value="remote">Remote</option>
+            <option value="internship">Internship</option>
+            <option value="freelance">Freelance</option>
+          </select>
+          <select id="jobDomainFilter" onchange="filterJobs()" class="filter-select">
+            <option value="">All Domains</option>
+            <option value="AI">AI & ML</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Software">Software Dev</option>
+            <option value="Data">Data Science</option>
+            <option value="Cloud">Cloud & DevOps</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="jobs-list" id="jobsList">
+        <!-- Jobs injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmaps Section -->
+  <section class="roadmaps-section section-panel" id="roadmaps">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Your Blueprint</div>
+        <h2 class="section-title">Career Roadmaps</h2>
+        <p class="section-subtitle">Expert-crafted paths to your dream career</p>
+      </div>
+
+      <div class="roadmap-tabs" id="roadmapTabs">
+        <button class="roadmap-tab active" data-roadmap="ai" onclick="switchRoadmap('ai')">
+          <span class="tab-icon">🤖</span> AI Engineering
+        </button>
+        <button class="roadmap-tab" data-roadmap="cyber" onclick="switchRoadmap('cyber')">
+          <span class="tab-icon">🛡️</span> Cybersecurity
+        </button>
+        <button class="roadmap-tab" data-roadmap="swe" onclick="switchRoadmap('swe')">
+          <span class="tab-icon">💻</span> Software Engineering
+        </button>
+        <button class="roadmap-tab" data-roadmap="data" onclick="switchRoadmap('data')">
+          <span class="tab-icon">📊</span> Data Science
+        </button>
+        <button class="roadmap-tab" data-roadmap="cloud" onclick="switchRoadmap('cloud')">
+          <span class="tab-icon">☁️</span> Cloud & DevOps
+        </button>
+      </div>
+
+      <div class="roadmap-container" id="roadmapContainer">
+        <!-- Roadmap injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-orb cta-orb-1"></div>
+        <div class="cta-orb cta-orb-2"></div>
+        <div class="cta-content">
+          <h2>Ready to Accelerate Your Career?</h2>
+          <p>Join thousands of professionals who use SkillPath to land their dream jobs and master in-demand skills.</p>
+          <div class="cta-buttons">
+            <button class="btn-primary btn-large" id="ctaStart">Start for Free</button>
+            <button class="btn-outline btn-large" id="ctaLearn">Watch Demo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <div class="logo-icon">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <path d="M14 2L26 8V20L14 26L2 20V8L14 2Z" stroke="url(#fLogoGrad)" stroke-width="2" fill="url(#fLogoFill)"/>
+                <path d="M14 8L20 11.5V18.5L14 22L8 18.5V11.5L14 8Z" fill="url(#fLogoInner)"/>
+                <defs>
+                  <linearGradient id="fLogoGrad" x1="2" y1="2" x2="26" y2="26"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient>
+                  <linearGradient id="fLogoFill" x1="2" y1="2" x2="26" y2="26"><stop offset="0%" stop-color="#1e40af" stop-opacity="0.3"/><stop offset="100%" stop-color="#6d28d9" stop-opacity="0.3"/></linearGradient>
+                  <linearGradient id="fLogoInner" x1="8" y1="8" x2="20" y2="22"><stop offset="0%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#c4b5fd"/></linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="logo-text">SkillPath</span>
+          </div>
+          <p>Empowering careers through personalized learning and opportunity discovery.</p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#jobs">Job Listings</a></li>
+            <li><a href="#roadmaps">Roadmaps</a></li>
+            <li><a href="#">Mentorship</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Career Tips</a></li>
+            <li><a href="#">Resume Builder</a></li>
+            <li><a href="#">Interview Prep</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 SkillPath. All rights reserved.</p>
+        <p>Built with ❤️ for career growth</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" id="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
